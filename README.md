@@ -1,6 +1,7 @@
-# 📊 Amazon Product Analysis & Ranking System
+# 📊 Amazon Product Analysis & Ranking Dashboard
 
-This project focuses on analyzing Amazon product data and building ranking algorithms to identify the best products based on both quality and popularity.
+This project analyzes Amazon product data and builds **data-driven ranking systems** to identify the most valuable products.
+It also includes a **mini dashboard** to visually explore patterns in ratings, popularity, and categories.
 
 ---
 
@@ -11,20 +12,25 @@ The dataset contains information about 1000+ Amazon products, including:
 * Product name and category
 * Prices (actual & discounted)
 * Ratings and number of reviews
-* User reviews
+* User-generated review data
 
-The goal is to clean this real-world dataset and develop **ranking systems** to determine the most valuable products.
+The goal is to:
+
+* Clean and preprocess real-world messy data
+* Build ranking algorithms
+* Extract insights through visualization
 
 ---
 
 ## 🧹 Data Cleaning
 
-Real-world data is often messy. In this project:
+Real-world datasets require significant preprocessing:
 
-* Currency symbols (₹) and commas were removed from price columns
-* String values were converted into numerical types (`float64`)
-* Invalid values in the `rating` column were handled using coercion
-* Missing values in critical columns (`rating`, `rating_count`) were removed
+* Removed currency symbols (₹) and formatting from price columns
+* Converted string values to numeric types (`float64`)
+* Handled invalid values in the `rating` column using coercion
+* Removed rows with missing critical values (`rating`, `rating_count`)
+* Cleaned `rating_count` column by removing commas
 
 ---
 
@@ -32,24 +38,20 @@ Real-world data is often messy. In this project:
 
 ### 🔹 1. Log-Based Scoring
 
-A custom scoring function was created:
-
-```
+```text
 score = rating × log(rating_count + 1)
 ```
 
 **Purpose:**
 
-* Balances rating and popularity
-* Prevents extremely large vote counts from dominating
+* Balances rating quality and popularity
+* Prevents large vote counts from dominating
 
 ---
 
 ### 🔹 2. IMDb Weighted Rating
 
-A more advanced and widely used formula:
-
-```
+```text
 WR = (v / (v + m)) × R + (m / (v + m)) × C
 ```
 
@@ -57,22 +59,47 @@ Where:
 
 * **R** → product rating
 * **v** → number of votes (rating_count)
-* **C** → average rating across all products
-* **m** → minimum votes threshold (set to 100)
+* **C** → global average rating
+* **m** → minimum vote threshold (100)
 
 **Purpose:**
 
-* Penalizes products with very few ratings
-* Produces more reliable and fair rankings
+* Penalizes low-vote products
+* Produces more reliable rankings
+
+---
+
+## 📊 Data Visualization Dashboard
+
+A **mini dashboard** was built using Matplotlib to explore the dataset visually.
+
+### 🔹 Included Visualizations:
+
+1. **Rating Distribution (Histogram)**
+
+   * Shows how ratings are distributed
+   * Most products cluster between **4.0 – 4.5**
+
+2. **Rating vs Rating Count (Scatter Plot)**
+
+   * Reveals relationship between quality and popularity
+   * High-rated products often have low vote counts
+   * Popular products tend to have ratings between **3.5 – 4.5**
+
+3. **Average Rating by Category (Bar Chart)**
+
+   * Compares product quality across categories
+   * Highlights differences between domains
 
 ---
 
 ## 🔍 Key Insights
 
-* Log-based scoring favors **popular products** with high engagement
-* Weighted rating provides a more **balanced evaluation**
-* Products with very high ratings but low vote counts are adjusted downward
-* Reliable products tend to have both **high ratings and high review counts**
+* Most products are rated between **4.0 and 4.5**
+* Perfect ratings (5.0) are rare among highly reviewed products
+* Popularity does not always indicate quality
+* High ratings with low votes are less reliable
+* Reliable products balance **rating and rating_count**
 
 ---
 
@@ -81,7 +108,7 @@ Where:
 * Python
 * Pandas
 * NumPy
-* Matplotlib (optional for visualization)
+* Matplotlib
 
 ---
 
@@ -89,43 +116,39 @@ Where:
 
 ```bash
 pip install pandas numpy matplotlib
-python amazonsalerydata.py
+python analysis.py
+python visualization.py
 ```
 
 ---
 
-## 📌 Example Output
+## 📸 Dashboard Preview
 
-### Top Products (Log Score)
-
-* Highly popular products dominate rankings
-
-### Top Products (Weighted Score)
-
-* More balanced and trustworthy product rankings
+![](Figure_2.png)
 
 ---
 
 ## 💡 What I Learned
 
-* Data cleaning is critical in real-world datasets
-* Importance of handling missing and inconsistent data
-* Difference between naive metrics and weighted scoring systems
-* Building ranking algorithms using statistical reasoning
+* Importance of data cleaning in real-world datasets
+* How to design ranking algorithms using statistics
+* Difference between naive and weighted scoring
+* Extracting insights using data visualization
+* Building a simple analytical dashboard
 
 ---
 
 ## 🚀 Future Improvements
 
-* Add data visualizations (histograms, category analysis)
-* Perform sentiment analysis on review texts
-* Build an interactive dashboard
-* Apply machine learning for product recommendation
+* Interactive dashboard with Streamlit
+* Sentiment analysis on review text
+* Category-based ranking systems
+* Machine learning-based recommendation system
 
 ---
 
 ## 📬 Conclusion
 
-This project demonstrates how raw data can be transformed into meaningful insights and how different ranking strategies impact decision-making.
+This project demonstrates how raw data can be transformed into meaningful insights using **data cleaning, statistical modeling, and visualization techniques**.
 
 ---
