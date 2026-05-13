@@ -34,3 +34,4 @@ R = file['rating']
 v = file['rating_count']
 file['weighted_score'] = (v / (v + m)) * R  +  (m / (v + m)) * C  # Weighted rating formula
 print(file[['product_id','product_name','category','weighted_score']].sort_values(by='weighted_score',ascending=False).head(10))
+
